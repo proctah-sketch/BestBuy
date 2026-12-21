@@ -1,5 +1,5 @@
-// BestBuy service worker – versjon 91a739ecd1
-const C='bestbuy-91a739ecd1';
+// BestBuy service worker – versjon c7880ffba4
+const C='bestbuy-c7880ffba4';
 const FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
