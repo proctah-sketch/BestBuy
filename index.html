@@ -203,7 +203,7 @@ function draw(){
   shown=pick();
   if(mode==='kr')shown.sort((a,b)=>b.spart-a.spart);
   else if(mode==='pct')shown.sort((a,b)=>b.rabatt-a.rabatt);
-  grid.innerHTML=shown.length?shown.map(card).join(''):'<p class="empty">Ingen gyldige tilbud med førpris her akkurat nå. Nye tilbud hentes hver mandag og onsdag.</p>';
+  grid.innerHTML=shown.length?shown.map(card).join(''):'<p class="empty">Ingen gyldige tilbud med førpris her akkurat nå. Nye tilbud hentes hver mandag, onsdag og fredag.</p>';
   for(const [id,m] of [['s-score','score'],['s-kr','kr'],['s-pct','pct']])document.getElementById(id).setAttribute('aria-pressed',m===mode);
 }
 function drawList(){
