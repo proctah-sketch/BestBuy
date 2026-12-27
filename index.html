@@ -154,8 +154,11 @@ const FIRST=['KIWI','Extra','MENY','Obs','REMA 1000','Coop Mega','Coop Prix','SP
 const SKIP=new Set(['Nærbutikken','Matkroken']);
 const cnt={};live.forEach(x=>{if(!SKIP.has(x.butikk))cnt[x.butikk]=(cnt[x.butikk]||0)+1});
 const shops=Object.keys(cnt).sort((a,b)=>{const i=FIRST.indexOf(a),j=FIRST.indexOf(b);return (i<0?99:i)-(j<0?99:j)||cnt[b]-cnt[a]});
+// butikker som pleier å ha tilbud, men ikke har noen gyldige nå, vises nederst med en merknad
+const KNOWN=[...FIRST,'Europris'];
+const ended=[...new Set([...KNOWN,...D.map(x=>x.butikk)])].filter(s=>!cnt[s]&&!SKIP.has(s));
 const sel=document.getElementById('shop');
-sel.innerHTML='<option value="">Alle butikker</option>'+shops.map(s=>`<option value="${esc(s)}">${esc(s)} (${cnt[s]})</option>`).join('');
+sel.innerHTML='<option value="">Alle butikker</option>'+shops.map(s=>`<option value="${esc(s)}">${esc(s)} (${cnt[s]})</option>`).join('')+ended.map(s=>`<option value="${esc(s)}">${esc(s)} – ingen tilbud nå</option>`).join('');
 
 // shopping list (kept on this device)
 let L=[];
@@ -200,7 +203,7 @@ function draw(){
   shown=pick();
   if(mode==='kr')shown.sort((a,b)=>b.spart-a.spart);
   else if(mode==='pct')shown.sort((a,b)=>b.rabatt-a.rabatt);
-  grid.innerHTML=shown.length?shown.map(card).join(''):'<p class="empty">Ingen tilbud med førpris i denne butikken nå.</p>';
+  grid.innerHTML=shown.length?shown.map(card).join(''):'<p class="empty">Ingen gyldige tilbud med førpris her akkurat nå. Nye tilbud hentes hver mandag og onsdag.</p>';
   for(const [id,m] of [['s-score','score'],['s-kr','kr'],['s-pct','pct']])document.getElementById(id).setAttribute('aria-pressed',m===mode);
 }
 function drawList(){
